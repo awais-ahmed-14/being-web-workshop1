@@ -52,6 +52,12 @@ function findIndex(id){
         }
         return -1;
 }
+//get random user
+
+app.get("/api/users/randomuser", function(req, res){
+const randomIndex=Math.floor(Math.random()*users.length);
+return res.status(200).json(users[randomIndex]);
+});
 //get user by id
 
 app.get("/api/users/:id", function(req, res){
@@ -92,6 +98,22 @@ app.patch("/api/users/:id", function(req, res){
         "message":"User updated successfully"
     })
     })
+
+    app.delete("/api/users/:id", function(req, res){
+    const id=Number(req.params.id);
+    const index=findIndex(id);
+    if(index==-1)
+    {
+        return res.status(404).json({
+            "message":"user not found"
+        });
+    }
+
+    users.splice(index,1);
+    return res.status(200).json({
+        "message":"User deleted successfully"
+    })
+})
 app.listen(port,function(){
     console.log("Server is running on http://localhost:"+port)
 })

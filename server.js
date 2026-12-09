@@ -3,6 +3,74 @@ const app=express()
 const port=process.env.PORT || 3000;
 
 app.use(express.static("frontend"));
+app.use(express.json());
+console.log("hi")
+console.log("hi")
+console.log("VARDHAMAN")
+const users=[
+    {
+        "id":1890,
+        "name":"John Doe",
+        "gender":"Male",
+        "image":"john.png"
+    },
+    {
+        "id":1891,
+        "name":"Jane Doe",
+        "gender":"Female",
+        "image":"jane.png"
+    }
+]
+
+//get all users
+app.get("/api/users",function(req,res){
+    res.status(200).json(users);
+});
+
+var newid = 3; 
+//add a user
+app.post("/api/users", function(req, res){
+
+  const newUser = {
+    "id" : newid++,
+    "name" : req.body.name,
+    "gender" : req.body.gender,
+    "image" : req.body.image
+  };
+  users.push(newUser);
+  res.status(201).json({
+    "message" : "user added successfully",
+    newUser
+  });
+})
+
+function findIndex(id){
+    for(var i=0;i<users.length;i++)
+        if(users[i].id==id)
+        {
+            return i;
+        }
+        return -1;
+}
+//get user by id
+
+app.get("/api/users/:id", function(req, res){
+    const id=Number(req.params.id);
+    const index=findIndex(id);
+    if(index==-1)
+    {
+        return res.status(404).json({
+            "message":"user not found"
+        });
+    }
+    else{
+        const user=users[index];
+        return res.status(200).json({
+            "message":"user found"
+        })
+    }
+}
+)
 
 app.listen(port,function(){
     console.log("Server is running on http://localhost:"+port)

@@ -23,3 +23,19 @@ width:100%;
 background-color:bisque;
 cursor:pointer;
 }
+#navbar
+{
+    border-style: solid;
+    padding:7px;
+    text-align: center;
+    background-color:burlywood;
+    margin-bottom:15px;
+}
+#navbar a{
+    color:black;
+    margin-right: 10px;
+    text-decoration: none;
+}
+body{
+margin:0px;
+}
